@@ -18,4 +18,4 @@ Projet cinéma réalisé avec HTML, CSS et JavaScript, utilisant l'API OMDb.
 
 ## Dépôt GitHub
 
-https://github.com/Mareva1/projet-cinema
+https://github.com/Mareva1/mini-projet_cinema
