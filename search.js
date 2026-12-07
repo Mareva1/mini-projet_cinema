@@ -25,13 +25,17 @@ async function chercherFilm() {
         statusSms.textContent = "";  
 
         for (const film of donnees.Search) {
+            const posterSrc = film.Poster && film.Poster !== "N/A"
+        ? film.Poster
+        : "image-indisponible.jpg";
+
             resultsContainer.innerHTML += `
-        <article>
-          <img src="${film.Poster}" alt="${film.Title}" />
-          <h2>${film.Title}</h2>
-          <a href="movie.html?id=${film.imdbID}">En savoir plus</a>
-        </article>
-      `;
+                <article>
+                    <img src="${posterSrc}" alt="${film.Title}" onerror="this.onerror=null; this.src='image-indisponible.jpg';" />
+                    <h3>${film.Title}</h3>
+                    <a href="movie.html?id=${film.imdbID}">En savoir plus</a>
+                </article>
+                `;
         }
         moreMovies.hidden = false; // Décache le bouton pour plus de propositions
     } else {
