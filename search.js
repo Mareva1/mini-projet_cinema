@@ -1,41 +1,62 @@
- import { chercherFilms } from "./API.js";
- import { creerCarte } from "./carte.js";
+// 1 . Stockage clé API
+const API_KEY = "dcea33d3";
 
- const recherche = document.querySelector("#recherche");
- const resultats = document.querySelector("#resultats");
- const button = document.querySelector("#more");
+// 2. Récupération des éléments html au moyen de leur id
+const searchInput = document.getElementById("search-input");
+const statusSms = document.getElementById("status-sms");
+const resultsContainer = document.getElementById("results-container");
+const moreMovies = document.getElementById("more-movies");
 
- let page = 1
- let motCleActuel = ""
- let attente;
+// 3. Variable nécessaire au chargement
 
-recherche.addEventListener("input", async function () {
-    clearTimeout(attente);
+let pageActuelle = 1 ;
+let rechercheActuelle = "";
 
-    motCleActuel = recherche.value;
-    page = 1;
+// Fonction qui demande les films à OMDb
 
-    attente = setTimeout(async function () {
-    const donnees = await chercherFilms(recherche.value, page);
+async function chercherFilm() {
+    // Stockage des données du film pour l'apparition
+    const url = `https://www.omdbapi.com/?apikey=${API_KEY}&s=${rechercheActuelle}&page=${pageActuelle}`;
+    const reponse = await fetch(url); // attente réponse serveur
+    const donnees = await reponse.json();
 
-    if (donnees.Response === "True") {
-        resultats.innerHTML = "";
-        donnees.Search.forEach(async function (film) {
-            const carte = creerCarte(film.Title, "", film.Poster, film.imdbID);
-            resultats.append(carte);
-        });
+    // Dans le cas où des films correspondent à la recherche
+    if (donnees.Search) {
+        statusSms.textContent = "";  
+
+        for (const film of donnees.Search) {
+            resultsContainer.innerHTML += `
+        <article>
+          <img src="${film.Poster}" alt="${film.Title}" />
+          <h2>${film.Title}</h2>
+          <a href="movie.html?id=${film.imdbID}">En savoir plus</a>
+        </article>
+      `;
+        }
+        moreMovies.hidden = false; // Décache le bouton pour plus de propositions
+    } else {
+        statusSms.textContent = "Aucun film associé"; 
+        moreMovies.hidden = true; // Bouton caché quand il n'y a plus de propositions
     }
-}, 500);
+}
+
+// Lors de la recherche en entrant le nom au clavier
+searchInput.addEventListener("input", ()=>{
+    rechercheActuelle = searchInput.value.trim(); // on insère ce que l'utilisateur entre dans la barre
+    pageActuelle= 1 ; 
+    resultsContainer.innerHTML = ""; // On vide le conteneur des anciens résultats
+
+    if (rechercheActuelle != "") {
+        chercherFilm();    
+    } else {
+        statusSms.textContent = ""; 
+        moreMovies.hidden = true ; // Si champ vide
+    }
 });
 
-button.addEventListener("click", async function () {
-    page++;
+// Quand le bouton est pressé pour plus de propositions
 
-    const donnees = await chercherFilms(motCleActuel, page);
-    if (donnees.Response === "True") {
-        donnees.Search.forEach(async function (film) { 
-        const carte = creerCarte(film.Title, "", film.Poster, film.imdbID);
-        resultats.append(carte);
-    });
-}
+moreMovies.addEventListener("click", () =>{
+    pageActuelle = pageActuelle + 1 ; 
+    chercherFilm()
 });
