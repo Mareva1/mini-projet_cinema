@@ -2,7 +2,7 @@
 const API_KEY = "dcea33d3";
 
 // 2. Récupération des éléments html au moyen de leur id
-const searchInput = document.getElementById("search-input");
+const searchInput = document.getElementById("recherche");
 const statusSms = document.getElementById("status-sms");
 const resultsContainer = document.getElementById("results-container");
 const moreMovies = document.getElementById("more-movies");
