@@ -3,6 +3,7 @@
     padding: 0;
 }
 
+/* Mise en forme générale de la page */
 body{
     color: black;
     background-color: whitesmoke;
@@ -10,6 +11,7 @@ body{
     font-family: 'Times New Roman', Times, serif;
 }
 
+/* En-tête et menu de navigation */
 header{
     color: white;
     background-color: brown;
@@ -19,6 +21,7 @@ header{
     align-items: center;
 }
 
+/* Mise en forme des titres */
 em{
     color: gold;
 }
@@ -57,6 +60,7 @@ h3{
     font-size: 1.2em;
 }
  
+/* Affichage des cartes de films */
 .grille{
     display: grid;
     justify-items: center;
@@ -112,6 +116,7 @@ article a:hover{
     border: 2px solid white;
 }
 
+/* Mise en forme des boutons */
 .bouton{
     padding: 10px;
     margin: 20px;
@@ -132,6 +137,7 @@ article a:hover{
     font-size: 1em;
 }
 
+/* Mise en forme de la barre de recherche */
 #recherche{
     width: 90%;
     max-width: 400px;
@@ -142,6 +148,7 @@ article a:hover{
     border-radius: 50px;
 }
 
+/* Mise en forme de la page des détails */
 .details{
    display: flex;
    flex-direction: column;
@@ -170,6 +177,7 @@ article a:hover{
     border-radius: 25px;
 }
 
+/* Bouton de retour */
 footer{
     display: flex;
     justify-content: flex-end;
@@ -195,6 +203,7 @@ footer{
     background-color: white;
 }
 
+/* Adaptation pour les écrans plus larges */
 @media (min-width: 720px) {
     .grille{
         grid-template-columns: repeat(3, 1fr);
